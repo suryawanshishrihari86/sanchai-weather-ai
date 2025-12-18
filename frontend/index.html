@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Weather App</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script>
+  const { useState } = React;
+
+  function App() {
+    const [message, setMessage] = useState("");
+    const [response, setResponse] = useState("");
+
+    async function sendMessage() {
+      const res = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+      const data = await res.json();
+      setResponse(data.response);
+    }
+
+    return React.createElement(
+      "div",
+      { style: { padding: "30px", fontFamily: "Arial" } },
+      React.createElement("h2", null, "🌦 AI Weather Assistant"),
+      React.createElement("input", {
+        value: message,
+        onChange: e => setMessage(e.target.value),
+        placeholder: "Ask weather of any city",
+        style: { width: "300px", padding: "8px" }
+      }),
+      React.createElement("br"),
+      React.createElement("br"),
+      React.createElement("button", { onClick: sendMessage }, "Send"),
+      React.createElement("p", null, response)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    React.createElement(App)
+  );
+</script>
+
+</body>
+</html>
